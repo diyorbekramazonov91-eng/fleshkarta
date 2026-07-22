@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Prepositional Verbs - Flashcards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .perspective {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        .speaking-active {
+            animation: pulse-ring 1s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between font-sans antialiased">
+
+    <!-- Header -->
+    <header class="bg-slate-800/80 backdrop-blur border-b border-slate-700 sticky top-0 z-50 p-4">
+        <div class="max-w-xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-layer-group text-indigo-400 text-xl"></i>
+                <h1 class="font-bold text-lg text-white">English Flashcards</h1>
+            </div>
+            <div class="text-sm font-medium bg-indigo-950 text-indigo-300 px-3 py-1 rounded-full border border-indigo-800" id="progress-text">
+                1 / 40
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-xl w-full mx-auto p-4 flex flex-col justify-center items-center">
+        
+        <!-- Filter Tabs -->
+        <div class="w-full flex justify-center space-x-1 sm:space-x-2 mb-6 bg-slate-800 p-1.5 rounded-xl border border-slate-700 text-xs sm:text-sm">
+            <button onclick="filterSection('all')" id="tab-all" class="flex-1 py-2 rounded-lg font-medium transition text-center bg-indigo-600 text-white shadow">Barchasi</button>
+            <button onclick="filterSection(1)" id="tab-1" class="flex-1 py-2 rounded-lg font-medium transition text-center text-slate-400 hover:text-white">1-bo'lim</button>
+            <button onclick="filterSection(2)" id="tab-2" class="flex-1 py-2 rounded-lg font-medium transition text-center text-slate-400 hover:text-white">2-bo'lim</button>
+            <button onclick="filterSection(5)" id="tab-5" class="flex-1 py-2 rounded-lg font-medium transition text-center text-slate-400 hover:text-white">5-bo'lim</button>
+            <button onclick="filterSection(6)" id="tab-6" class="flex-1 py-2 rounded-lg font-medium transition text-center text-slate-400 hover:text-white">6-bo'lim</button>
+        </div>
+
+        <!-- Flashcard Container -->
+        <div class="w-full h-80 sm:h-96 perspective cursor-pointer group" onclick="flipCard()">
+            <div id="card" class="w-full h-full duration-500 transform-style-3d relative rounded-2xl shadow-2xl border border-slate-700 bg-slate-800">
+                
+                <!-- Front Side -->
+                <div class="absolute inset-0 w-full h-full backface-hidden rounded-2xl p-6 flex flex-col justify-between items-center text-center bg-gradient-to-br from-slate-800 to-slate-900">
+                    <div class="w-full flex justify-between items-center text-slate-400 text-xs uppercase tracking-wider font-semibold">
+                        <span id="card-section-tag" class="bg-indigo-900/50 text-indigo-300 px-2.5 py-1 rounded-md border border-indigo-700/50">Section 1</span>
+                        <span><i class="fa-solid fa-rotate text-slate-500 mr-1"></i> Bosib o'giring</span>
+                    </div>
+
+                    <div class="my-auto">
+                        <h2 id="card-term" class="text-3xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight">Absent from</h2>
+                        
+                        <!-- Speak Button -->
+                        <button id="speak-btn" onclick="speakCurrent(event)" class="inline-flex items-center space-x-2 bg-indigo-600/30 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 px-4 py-2 rounded-full text-sm font-semibold transition transform active:scale-95 shadow-md">
+                            <i id="speak-icon" class="fa-solid fa-volume-high"></i>
+                            <span id="speak-text">Talaffuz</span>
+                        </button>
+                    </div>
+
+                    <p class="text-xs text-slate-500 font-medium">Inglizcha ibora</p>
+                </div>
+
+                <!-- Back Side -->
+                <div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-2xl p-6 flex flex-col justify-between items-center text-center bg-gradient-to-br from-indigo-950/80 to-slate-900 border-2 border-indigo-500/30">
+                    <div class="w-full flex justify-between items-center text-indigo-300 text-xs uppercase tracking-wider font-semibold">
+                        <span>O'zbekcha Ma'nosi</span>
+                        <span><i class="fa-solid fa-rotate text-indigo-400 mr-1"></i> Orqaga</span>
+                    </div>
+
+                    <div class="my-auto space-y-3">
+                        <h3 id="card-definition" class="text-2xl sm:text-3xl font-bold text-indigo-100">...da yo‘q bo‘lmoq</h3>
+                        <p id="card-hint" class="text-sm text-indigo-300/80 italic max-w-xs mx-auto">Darsda yoki majlisda qatnashmaslik</p>
+                    </div>
+
+                    <div class="text-xs text-slate-400 font-medium">Eslab qolish uchun yordamchi</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="w-full flex justify-between items-center mt-6 space-x-4">
+            <button onclick="prevCard()" class="flex-1 py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl font-medium shadow flex items-center justify-center space-x-2 transition active:scale-95">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Oldingisi</span>
+            </button>
+            <button onclick="shuffleCards()" class="p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl transition active:scale-95" title="Aralashtirish">
+                <i class="fa-solid fa-shuffle"></i>
+            </button>
+            <button onclick="nextCard()" class="flex-1 py-3 px-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-medium shadow flex items-center justify-center space-x-2 transition active:scale-95">
+                <span>Keyingisi</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-xs text-slate-500 border-t border-slate-800">
+        Prepositional and Phrasal Verbs • Sections 1, 2, 5, 6
+    </footer>
+
+    <script>
+        const apiKey = ""; // Gemini API key provided at runtime if available
+
+        const cardsData = [
+            // Section 1
+            { sec: 1, term: "Absent from", def: "...da yo‘q bo‘lmoq", hint: "Darsda yoki majlisda qatnashmaslik" },
+            { sec: 1, term: "Accompanied by", def: "... bilan hamroh", hint: "Katta yoshdagilar hamrohligida" },
+            { sec: 1, term: "According to", def: "...ga muvofiq / ko'ra", hint: "Qoida yoki manbaga asoslanib" },
+            { sec: 1, term: "Account for", def: "hisobga olmoq / tushuntirmoq", hint: "Sababini ko'rsatib bermoq" },
+            { sec: 1, term: "Accuse smb of", def: "ayblamoq", hint: "Kimidir biror ayb bilan ushlash" },
+            { sec: 1, term: "Accustomed to", def: "odatlangan", hint: "Biror narsaga ko'nikib ketgan" },
+            { sec: 1, term: "Addicted to", def: "berilib ketgan", hint: "O'yin yoki shirinlikka bog'lanib qolish" },
+            { sec: 1, term: "Advantage of", def: "ustunlik, afzallik", hint: "Foydali va ustun tomoni" },
+            { sec: 1, term: "Advice on", def: "maslahat", hint: "Biror mavzu bo'yicha tavsiya" },
+            { sec: 1, term: "Afraid of", def: "qo‘rqqan", hint: "Qorong'ilikdan yoki hayvondan qo'rqish" },
+
+            // Section 2
+            { sec: 2, term: "Agree to", def: "ko‘nmoq, rozi bo‘lmoq", hint: "Shart yoki taklifga rozi bo'lish" },
+            { sec: 2, term: "Agree on smth", def: "kelishmoq", hint: "Biror mavzuda bir qarorga kelish" },
+            { sec: 2, term: "Agree with smb", def: "hamfikr bo‘lmoq", hint: "Boshqa insonning fikriga qo'shilish" },
+            { sec: 2, term: "Ahead of", def: "oldida / ilgarilash", hint: "Vaqt yoki yo'lda oldinda bo'lish" },
+            { sec: 2, term: "Aim at", def: "maqsad qilmoq / mo'ljallamoq", hint: "Nishonga qaratish" },
+            { sec: 2, term: "Allergic to", def: "allergiyali", hint: "Biror yegulikka allergiyasi borlik" },
+            { sec: 2, term: "Amazed at/by", def: "hayratda qolgan", hint: "Juda qattiq ajablanish" },
+            { sec: 2, term: "Amused at/with", def: "xursand / qiziqqan", hint: "Kulgili holatdan mamnun bo'lish" },
+            { sec: 2, term: "Angry with smb about smth", def: "jahl chiqmoq", hint: "Kimidir biror ishi uchun jahl qilish" },
+            { sec: 2, term: "Angry at what smb does", def: "jahl chiqmoq", hint: "Insonning harakatiga achchiqlanish" },
+
+            // Section 5
+            { sec: 5, term: "Attack on", def: "hujum", hint: "Boshqaga nisbatan hujum uyushtirish" },
+            { sec: 5, term: "Attend to", def: "qatnashmoq / e'tibor bermoq", hint: "Tadbirlarda qatnashish" },
+            { sec: 5, term: "(un) aware of", def: "be/boxabar", hint: "Voqeadan xabardor yoki bexabar bo'lish" },
+            { sec: 5, term: "Bad at", def: "borasida yomon", hint: "I'm bad at math - Matematikaga yomonman" },
+            { sec: 5, term: "Bad to", def: "yomon munosabatda bo‘lmoq", hint: "Boshqaga yomon muomala qilish" },
+            { sec: 5, term: "Base on", def: "asoslanmoq", hint: "Based on a true story - Haqiqiy voqeaga asoslangan" },
+            { sec: 5, term: "Basis for", def: "asos", hint: "Poydevor yoki negiz" },
+            { sec: 5, term: "Beg for", def: "yalinmoq", hint: "Yordam so'rab yalinish" },
+            { sec: 5, term: "Begin with", def: "boshlamoq", hint: "Birinchi nimadandir boshlash" },
+            { sec: 5, term: "Believe in", def: "ishonmoq", hint: "O'ziga yoki mo'jizaga ishonish" },
+
+            // Section 6
+            { sec: 6, term: "Benefit from", def: "foyda olmoq", hint: "Narsadan manfaat ko'rish" },
+            { sec: 6, term: "Bet on", def: "pul tikmoq", hint: "O'yinga yoki natijaga stavka qilish" },
+            { sec: 6, term: "Beware of", def: "ehtiyot bo‘lmoq", hint: "Beware of dogs - Itlardan ehtiyot bo'ling" },
+            { sec: 6, term: "(put the) blame on smb", def: "ayblamoq", hint: "Aybni kimgadir to'nkamoq" },
+            { sec: 6, term: "Blame smb for smth", def: "ayblamoq", hint: "Kimidir biror aybda ayblash" },
+            { sec: 6, term: "Blame smth on smb", def: "ayblamoq", hint: "Aybni kimgadir ag'darish" },
+            { sec: 6, term: "Boast about/of", def: "maqtanmoq", hint: "Yutuqlari haqida gapirib maqtanish" },
+            { sec: 6, term: "Bored with/of", def: "zerikkan", hint: "Bir xil narsadan zerikish" },
+            { sec: 6, term: "Borrow smth from smb", def: "qarzga olmoq", hint: "Vaqtincha foydalanishga olish" },
+            { sec: 6, term: "Brilliant at", def: "borasida a'lo", hint: "Biror sohada juda usta bo'lish" }
+        ];
+
+        let activeSection = 'all';
+        let currentList = [...cardsData];
+        let currentIndex = 0;
+        let isFlipped = false;
+        let activeAudio = null;
+
+        function updateCard() {
+            if (currentList.length === 0) return;
+
+            const card = currentList[currentIndex];
+            const cardElem = document.getElementById('card');
+            
+            if (isFlipped) {
+                cardElem.classList.remove('rotate-y-180');
+                isFlipped = false;
+            }
+
+            setTimeout(() => {
+                document.getElementById('card-section-tag').innerText = `Section ${card.sec}`;
+                document.getElementById('card-term').innerText = card.term;
+                document.getElementById('card-definition').innerText = card.def;
+                document.getElementById('card-hint').innerText = card.hint;
+                document.getElementById('progress-text').innerText = `${currentIndex + 1} / ${currentList.length}`;
+            }, isFlipped ? 200 : 0);
+        }
+
+        function flipCard() {
+            const cardElem = document.getElementById('card');
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                cardElem.classList.add('rotate-y-180');
+            } else {
+                cardElem.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % currentList.length;
+            updateCard();
+        }
+
+        function prevCard() {
+            currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+            updateCard();
+        }
+
+        function shuffleCards() {
+            for (let i = currentList.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentList[i], currentList[j]] = [currentList[j], currentList[i]];
+            }
+            currentIndex = 0;
+            updateCard();
+        }
+
+        function filterSection(sec) {
+            activeSection = sec;
+            
+            ['all', 1, 2, 5, 6].forEach(s => {
+                const tab = document.getElementById(`tab-${s}`);
+                if (s === sec) {
+                    tab.className = "flex-1 py-2 rounded-lg font-medium transition text-center bg-indigo-600 text-white shadow";
+                } else {
+                    tab.className = "flex-1 py-2 rounded-lg font-medium transition text-center text-slate-400 hover:text-white";
+                }
+            });
+
+            if (sec === 'all') {
+                currentList = [...cardsData];
+            } else {
+                currentList = cardsData.filter(item => item.sec === sec);
+            }
+
+            currentIndex = 0;
+            updateCard();
+        }
+
+        // Resilient Audio Pronunciation Function
+        async function speakCurrent(e) {
+            if (e) e.stopPropagation();
+
+            const btn = document.getElementById('speak-btn');
+            const icon = document.getElementById('speak-icon');
+            const textElem = document.getElementById('speak-text');
+
+            // Set Loading UI
+            icon.className = "fa-solid fa-spinner fa-spin";
+            textElem.innerText = "Aytilmoqda...";
+            btn.classList.add('speaking-active');
+
+            const rawText = currentList[currentIndex].term;
+            const cleanText = rawText
+                .replace(/\(put the\)/gi, "put the")
+                .replace(/\(un\)/gi, "un")
+                .replace(/smb/gi, "somebody")
+                .replace(/smth/gi, "something");
+
+            const resetBtnUI = () => {
+                icon.className = "fa-solid fa-volume-high";
+                textElem.innerText = "Talaffuz";
+                btn.classList.remove('speaking-active');
+            };
+
+            // Method 1: Web Speech API (Native Speech synthesis)
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Reset
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85;
+
+                let speechFired = false;
+
+                utterance.onstart = () => {
+                    speechFired = true;
+                    icon.className = "fa-solid fa-wave-square fa-bounce";
+                };
+
+                utterance.onend = () => {
+                    resetBtnUI();
+                };
+
+                utterance.onerror = () => {
+                    fallbackGoogleAudio(cleanText, resetBtnUI);
+                };
+
+                window.speechSynthesis.speak(utterance);
+
+                // Timeout fallback if speech API is blocked or silent in iframe
+                setTimeout(() => {
+                    if (!speechFired) {
+                        fallbackGoogleAudio(cleanText, resetBtnUI);
+                    }
+                }, 600);
+                return;
+            }
+
+            // Method 2: Fallback Audio Stream
+            fallbackGoogleAudio(cleanText, resetBtnUI);
+        }
+
+        function fallbackGoogleAudio(text, callback) {
+            if (activeAudio) {
+                activeAudio.pause();
+                activeAudio = null;
+            }
+
+            // Google TTS public audio stream
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(text)}`;
+            activeAudio = new Audio(url);
+
+            activeAudio.play().then(() => {
+                const icon = document.getElementById('speak-icon');
+                if (icon) icon.className = "fa-solid fa-volume-high text-green-400";
+            }).catch(() => {
+                // If browser blocks audio autoplay, attempt Gemini API TTS
+                fetchGeminiTTS(text, callback);
+                return;
+            });
+
+            activeAudio.onended = () => {
+                callback();
+            };
+
+            activeAudio.onerror = () => {
+                fetchGeminiTTS(text, callback);
+            };
+        }
+
+        async function fetchGeminiTTS(text, callback) {
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `Pronounce clearly: ${text}` }] }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: "Puck" }
+                                }
+                            }
+                        }
+                    })
+                });
+
+                const data = await response.json();
+                const inlineData = data.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+
+                if (inlineData && inlineData.data) {
+                    const blob = pcmToWav(inlineData.data, 24000);
+                    const audioUrl = URL.createObjectURL(blob);
+                    activeAudio = new Audio(audioUrl);
+                    activeAudio.play();
+                    activeAudio.onended = callback;
+                    activeAudio.onerror = callback;
+                } else {
+                    callback();
+                }
+            } catch (err) {
+                callback();
+            }
+        }
+
+        // Helper: Convert PCM16 Base64 to WAV Blob
+        function pcmToWav(base64Data, sampleRate = 24000) {
+            const binary = atob(base64Data);
+            const len = binary.length;
+            const buffer = new ArrayBuffer(44 + len);
+            const view = new DataView(buffer);
+
+            const writeString = (view, offset, string) => {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            };
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + len, true);
+            writeString(vi
